@@ -1,17 +1,19 @@
 # Salesforce static analysis demo
 
-GitHub Actions runs Salesforce Code Analyzer v5 against sample Apex. This demo selects one PMD rule, `AvoidDebugStatements`, so its behavior is easy to verify. It requires no Salesforce org, credentials, or AI service.
+GitHub Actions runs Salesforce Code Analyzer v5 against sample Apex. It requires no Salesforce org, credentials, or AI service.
 
-The workflow posts one updated report directly in the conversation for pull requests from branches in this repository. Fork PRs can read the Actions summary. The downloadable dashboard remains available for both.
+## How the setup works
 
-## Verify the gate
+- `code-analyzer.yml` registers the custom PMD ruleset in `config/pmd/apex-method-length.xml`.
+- The workflow at `.github/workflows/apex-analysis.yml` runs the built-in `AvoidDebugStatements` rule and the custom `ApexMethodMax25Lines` rule. The demo threshold is 5, so a finding from either selected rule fails the check.
+- `scripts/summarize-analysis.mjs` turns the Salesforce Code Analyzer JSON into a Markdown summary and the styled `pr-quality-report.html` dashboard. The workflow updates one comment on same-repository PRs. Fork PRs can read the Actions summary. The dashboard and native HTML and JSON reports are available in the workflow artifact.
 
-1. Check that **Apex static analysis** passes on the clean sample.
-2. Open a demo pull request that adds `System.debug('demo');` before the return in `Greeting.hello()`. Expect the check to fail with the PMD finding.
-3. Open the workflow run to read the scan summary, including severity, location, and a suggested fix. Download **salesforce-code-analyzer** and open `pr-quality-report.html` for the visual dashboard. Native HTML and JSON reports are included. Remove the debug statement and push again to verify recovery.
+The custom rule counts physical lines from a method declaration through its closing brace, including comments and blank lines within that span. Constructors are excluded.
 
-The scan step uses a threshold of 5 to make any finding from this single selected rule fail the demo. The upload step runs after success or failure and preserves the scan outcome. To enforce the gate, configure a main-branch ruleset that requires **Apex static analysis** and the desired reviewer approvals.
+## Examples
 
-This demo scans the entire sample source directory. A production rollout should choose its own rule set, exact tool versions, severity policy, and legacy baseline. Apex tests and deployment validation are outside this static-analysis demo.
+The clean Apex on `main` should pass. The [debug statement PR](https://github.com/pua-jeanne/salesforce-static-analysis-demo/pull/1) and [25-line boundary PR](https://github.com/pua-jeanne/salesforce-static-analysis-demo/pull/7) contain intentional violations. The separate [severity demo branch](https://github.com/pua-jeanne/salesforce-static-analysis-demo/tree/demo/severity-gate) uses a High threshold and five custom marker rules to show blocking and advisory findings.
+
+To enforce the gate at merge time, configure a branch ruleset that requires **Apex static analysis** and the desired approvals. Apex tests and deployment validation are outside this demo.
 
 [Salesforce Code Analyzer CI/CD documentation](https://developer.salesforce.com/docs/platform/salesforce-code-analyzer/guide/ci-cd)
