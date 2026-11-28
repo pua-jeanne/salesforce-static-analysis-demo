@@ -1,0 +1,33 @@
+engines:
+  regex:
+    custom_rules:
+      DemoCritical:
+        regex: /SEVERITY_DEMO_CRITICAL\b/g
+        file_extensions: [".cls"]
+        description: "Demonstrates a Critical finding in sample Apex."
+        violation_message: "Remove the Critical demo marker after reviewing the quality gate."
+        severity: Critical
+      DemoHigh:
+        regex: /SEVERITY_DEMO_HIGH\b/g
+        file_extensions: [".cls"]
+        description: "Demonstrates a High finding in sample Apex."
+        violation_message: "Remove the High demo marker after reviewing the quality gate."
+        severity: High
+      DemoModerate:
+        regex: /SEVERITY_DEMO_MODERATE\b/g
+        file_extensions: [".cls"]
+        description: "Demonstrates a Moderate finding in sample Apex."
+        violation_message: "Remove the Moderate demo marker after reviewing the quality gate."
+        severity: Moderate
+      DemoLow:
+        regex: /SEVERITY_DEMO_LOW\b/g
+        file_extensions: [".cls"]
+        description: "Demonstrates a Low finding in sample Apex."
+        violation_message: "Remove the Low demo marker after reviewing the quality gate."
+        severity: Low
+      DemoInfo:
+        regex: /SEVERITY_DEMO_INFO\b/g
+        file_extensions: [".cls"]
+        description: "Demonstrates a Info finding in sample Apex."
+        violation_message: "Remove the Info demo marker after reviewing the quality gate."
+        severity: Info

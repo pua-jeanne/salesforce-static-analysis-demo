@@ -37,8 +37,8 @@ jobs:
           mkdir -p reports
           sf code-analyzer run \
             --workspace force-app \
-            --rule-selector pmd:AvoidDebugStatements \
-            --severity-threshold 5 \
+            --rule-selector regex:Custom \
+            --severity-threshold 2 \
             --output-file reports/apex-analysis.json \
             --output-file reports/apex-analysis.html
       - name: Write readable scan summary
