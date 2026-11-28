@@ -1,3 +1,9 @@
+# These custom rules are for the severity demo. They scan Apex .cls files for
+# literal SEVERITY_DEMO_<LEVEL> markers, including markers in comments.
+# In /SEVERITY_DEMO_HIGH\b/g, \b prevents a match before another word character
+# (for example, SEVERITY_DEMO_HIGHER), and g finds every occurrence per file.
+# Matching is case-sensitive. The severity below each pattern labels its finding.
+# CI selects regex:Custom and fails at threshold 2 (Critical and High).
 engines:
   regex:
     custom_rules:
