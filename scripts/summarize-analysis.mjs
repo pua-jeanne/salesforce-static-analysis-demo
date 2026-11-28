@@ -43,10 +43,11 @@ const rows = (findings ?? []).sort((a, b) => a.severity - b.severity).slice(0, m
 const lines = ['## Apex static analysis', ''];
 
 if (!available) {
-  lines.push('**Scan results unavailable.** Check the workflow logs for the setup or analyzer error.');
+  lines.push('**⚪ Scan results unavailable.** Check the workflow logs for the setup or analyzer error.');
 } else {
   lines.push(
-    failed ? '**Failed.** Review the findings and rerun the check after fixing them.' : '**Passed.**',
+    failed ? '**🔴 Failed.** Review the findings and rerun the check after fixing them.'
+      : findings.length ? '**🟡 Passed with findings.**' : '**🟢 Passed.**',
     '',
     `**${findings.length} ${findings.length === 1 ? 'finding' : 'findings'}** · ${severityNames.map((name, index) => `${name}: ${counts[index]}`).join(' · ')}`,
   );
