@@ -6,7 +6,7 @@ GitHub Actions runs Salesforce Code Analyzer v5 against sample Apex. This demo s
 
 1. Check that **Apex static analysis** passes on the clean sample.
 2. Open a demo pull request that adds `System.debug('demo');` before the return in `Greeting.hello()`. Expect the check to fail with the PMD finding.
-3. Open the workflow run to read the scan summary, including severity, location, and a suggested fix. Download **salesforce-code-analyzer** for the native HTML and JSON reports. Remove the debug statement and push again to verify recovery.
+3. Open the workflow run to read the scan summary, including severity, location, and a suggested fix. Download **salesforce-code-analyzer** and open `pr-quality-report.html` for the visual dashboard. Native HTML and JSON reports are included. Remove the debug statement and push again to verify recovery.
 
 The scan step uses a threshold of 5 to make any finding from this single selected rule fail the demo. The upload step runs after success or failure and preserves the scan outcome. To enforce the gate, configure a main-branch ruleset that requires **Apex static analysis** and the desired reviewer approvals.
 
