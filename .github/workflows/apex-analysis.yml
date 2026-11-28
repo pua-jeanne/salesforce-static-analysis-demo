@@ -45,7 +45,9 @@ jobs:
         if: ${{ !cancelled() }}
         env:
           SCAN_OUTCOME: ${{ steps.scan.outcome }}
-        run: node scripts/summarize-analysis.mjs reports/apex-analysis.json "$SCAN_OUTCOME" reports/pr-quality-report.html >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          mkdir -p reports
+          node scripts/summarize-analysis.mjs reports/apex-analysis.json "$SCAN_OUTCOME" reports/pr-quality-report.html | tee reports/pr-summary.md >> "$GITHUB_STEP_SUMMARY"
       - name: Upload dashboard and native reports
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
@@ -53,3 +55,42 @@ jobs:
           name: salesforce-code-analyzer
           path: reports/
           if-no-files-found: warn
+
+  publish-pr-summary:
+    name: Publish PR summary
+    needs: apex-analysis
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      pull-requests: write
+    concurrency:
+      group: scan-comment-${{ github.event.pull_request.number }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: salesforce-code-analyzer
+          path: reports
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const { readFileSync } = require('node:fs');
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const eventHead = context.payload.pull_request.head.sha;
+            const { data: pull } = await github.rest.pulls.get({ owner, repo, pull_number: issue_number });
+            if (pull.head.sha !== eventHead) return;
+
+            const marker = '<!-- apex-static-analysis-summary -->';
+            const summary = readFileSync('reports/pr-summary.md', 'utf8')
+              .split('Download the **salesforce-code-analyzer** run artifact')[0].trimEnd();
+            const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const body = `${marker}\n${summary}\n\n[Workflow run and full reports](${runUrl}) · Commit \`${eventHead.slice(0, 7)}\``;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const existing = comments.find(comment =>
+              comment.user.login === 'github-actions[bot]' && comment.body.startsWith(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }

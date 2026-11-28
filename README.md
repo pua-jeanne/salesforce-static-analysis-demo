@@ -2,6 +2,8 @@
 
 GitHub Actions runs Salesforce Code Analyzer v5 against sample Apex. This demo selects one PMD rule, `AvoidDebugStatements`, so its behavior is easy to verify. It requires no Salesforce org, credentials, or AI service.
 
+The workflow posts one updated report directly in the conversation for pull requests from branches in this repository. Fork PRs can read the Actions summary. The downloadable dashboard remains available for both.
+
 ## Verify the gate
 
 1. Check that **Apex static analysis** passes on the clean sample.
