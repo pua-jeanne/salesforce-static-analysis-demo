@@ -1,0 +1,4 @@
+# Register the custom Apex rule so Salesforce Code Analyzer can select it.
+engines:
+  pmd:
+    custom_rulesets: [config/pmd/apex-method-length.xml]
