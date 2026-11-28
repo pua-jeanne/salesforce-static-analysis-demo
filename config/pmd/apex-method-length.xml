@@ -11,8 +11,8 @@
         <properties>
             <property name="xpath">
                 <value><![CDATA[
-                    //Method[BlockStatement][not(@Constructor)]
-                        [pmd:endLine(.) - pmd:startLine(.) + 1 > 25]
+                    //Method[not(@Constructor) and not(@StaticInitializer)]
+                        /BlockStatement[pmd:endLine(.) - pmd:startLine(parent::Method) + 1 > 25]
                 ]]></value>
             </property>
         </properties>
