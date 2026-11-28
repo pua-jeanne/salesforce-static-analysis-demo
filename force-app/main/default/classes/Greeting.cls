@@ -3,3 +3,5 @@ public with sharing class Greeting {
         return 'Hello, Salesforce!';
     }
 }
+
+// SEVERITY_DEMO_HIGH
