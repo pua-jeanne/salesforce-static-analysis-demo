@@ -32,6 +32,7 @@ jobs:
           sf version --verbose
           sf plugins
       - name: Analyze Apex
+        id: scan
         run: |
           mkdir -p reports
           sf code-analyzer run \
@@ -40,6 +41,11 @@ jobs:
             --severity-threshold 5 \
             --output-file reports/apex-analysis.json \
             --output-file reports/apex-analysis.html
+      - name: Write readable scan summary
+        if: ${{ !cancelled() }}
+        env:
+          SCAN_OUTCOME: ${{ steps.scan.outcome }}
+        run: node scripts/summarize-analysis.mjs reports/apex-analysis.json "$SCAN_OUTCOME" >> "$GITHUB_STEP_SUMMARY"
       - name: Upload native analysis reports
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
