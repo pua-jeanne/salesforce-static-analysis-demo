@@ -45,8 +45,8 @@ jobs:
         if: ${{ !cancelled() }}
         env:
           SCAN_OUTCOME: ${{ steps.scan.outcome }}
-        run: node scripts/summarize-analysis.mjs reports/apex-analysis.json "$SCAN_OUTCOME" >> "$GITHUB_STEP_SUMMARY"
-      - name: Upload native analysis reports
+        run: node scripts/summarize-analysis.mjs reports/apex-analysis.json "$SCAN_OUTCOME" reports/pr-quality-report.html >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload dashboard and native reports
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
