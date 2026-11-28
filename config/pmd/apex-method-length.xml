@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="Apex Method Length"
+         xmlns="http://pmd.sourceforge.net/ruleset/2.0.0">
+    <description>Team conventions for the size of Apex methods.</description>
+    <rule name="ApexMethodMax25Lines"
+          language="apex"
+          message="This Apex method spans more than 25 lines. Split distinct responsibilities into focused methods."
+          class="net.sourceforge.pmd.lang.rule.xpath.XPathRule">
+        <description>Limits the physical span of a concrete Apex method to 25 lines, including the declaration and closing brace.</description>
+        <priority>3</priority>
+        <properties>
+            <property name="xpath">
+                <value><![CDATA[
+                    //Method[BlockStatement][not(@Constructor)]
+                        [pmd:endLine(.) - pmd:startLine(.) + 1 > 25]
+                ]]></value>
+            </property>
+        </properties>
+    </rule>
+</ruleset>
