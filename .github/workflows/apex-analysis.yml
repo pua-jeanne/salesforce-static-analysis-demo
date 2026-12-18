@@ -37,7 +37,9 @@ jobs:
           mkdir -p reports
           sf code-analyzer run \
             --workspace force-app \
-            --rule-selector "Recommended,pmd:AvoidDebugStatements,pmd:ApexMethodMax25Lines" \
+            --rule-selector "Recommended" \
+            --rule-selector "pmd:AvoidDebugStatements" \
+            --rule-selector "pmd:ApexMethodMax25Lines" \
             --severity-threshold 2 \
             --output-file reports/apex-analysis.json \
             --output-file reports/apex-analysis.html
