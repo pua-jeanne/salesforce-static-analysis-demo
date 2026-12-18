@@ -38,7 +38,7 @@ jobs:
           sf code-analyzer run \
             --workspace force-app \
             --rule-selector "pmd:AvoidDebugStatements,pmd:ApexMethodMax25Lines" \
-            --severity-threshold 5 \
+            --severity-threshold 2 \
             --output-file reports/apex-analysis.json \
             --output-file reports/apex-analysis.html
       - name: Write readable scan summary
